@@ -298,8 +298,11 @@ module msb_main (
 	
     // =========================================================================
     // 9. STATUS LEDS (P26, P27, P29)
+    // Board wiring ACTIVE LOW: the Xilinx pin is the LED cathode path
+    // (VCC -> R -> LED -> pin), so LOGIC 0 lights the LED. MISC bits [2:0]
+    // keep "1 = on" semantics; polarity inverted at the output here.
     // =========================================================================
-    assign led = debug_misc_out[2:0];
+    assign led = ~debug_misc_out[2:0];
 	
     // =========================================================================
     // 10. UART / RS-485 HARDWARE MULTIPLEXER (Controlled by debug_misc_out[3])
